@@ -67,6 +67,7 @@ First generate a key in ascii format: `openssl genrsa -des3 -out passwordsync.ke
 This command asks for a password for the key. This is the case because the key is encrypted with the -des3 option. We will remove this encryption and the password in a later step so it doesn't matter which password you use. We used `123456` which is a very insecure password but fast to type.
 
 After that create a certificate signing request: `openssl req -new -key passwordsync.key -out passwordsync.csr`
+
     Enter pass phrase for passwordsync.key:
     You are about to be asked to enter information that will be incorporated
     into your certificate request.
