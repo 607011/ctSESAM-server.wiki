@@ -171,7 +171,7 @@ The next step is to self sign the certificate. If you pay a CA they do this step
 
 This command signs the certificate:
 
-    ~$ openssl ca -days 2492 -in server.csr -keyfile intermediate.key -out server.pem -cert intermediate.pem`
+    ~$ openssl ca -days 3650 -in server.csr -keyfile intermediate.key -out server.pem -cert intermediate.pem
 
 Now you can chain your certificates up:
 
