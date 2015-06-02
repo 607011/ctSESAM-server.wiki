@@ -74,6 +74,7 @@ Now the Signature for the intermediate certificate can be requested:
 You might have to create some directory structure for the certificate generation. On Ubuntu the default subdirectory for settings is `demoCA`. You may halso have to initialize some variables:
 
     ~$ mkdir demoCA
+    ~$ mkdir demoCA/newcerts
     ~$ touch demoCA/index.txt
     ~$ echo 1000 > demoCA/serial
 
