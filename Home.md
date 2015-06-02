@@ -91,9 +91,9 @@ If `deleted` is `true`, the client **should** consider this entry as deleted. It
 
 ### Compression
 
-The data is compressed using the [DEFLATE](http://en.wikipedia.org/wiki/DEFLATE) algorithm used by [zlib](http://en.wikipedia.org/wiki/Zlib).
+The data **must** be compressed using the [DEFLATE](http://en.wikipedia.org/wiki/DEFLATE) algorithm used by [zlib](http://en.wikipedia.org/wiki/Zlib).
 
-The compressed data is prepended by a four byte long header. The header contains the expected length (in bytes) of the uncompressed data, expressed as an unsigned, big-endian, 32-bit integer.
+The compressed data **must** be prepended by a four byte long header. The header contains the expected length (in bytes) of the uncompressed data, expressed as an unsigned, big-endian, 32-bit integer.
 
 
 ### Encryption
@@ -123,7 +123,7 @@ The data set for a single database contains fields with exactly the same names a
 
 ### Read All Domain Data
 
-Access ajax/read.php to read all user's data.
+A client **must** access ajax/read.php to read all user's data.
 
 The POST data **shall** be empty.
 
@@ -146,7 +146,7 @@ The `status` field contains "ok" if no errors occured. Otherwise it contains "er
 
 ### Create/Update Domain Data
 
-Access ajax/write.php to create a new data set for a user or updates an existing one.
+A client **must** access ajax/write.php to create a new data set for a user or updates an existing one.
 
 The POST data **must** contain the following x-www-form-urlencoded field:
 
