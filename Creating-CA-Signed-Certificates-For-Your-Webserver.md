@@ -175,6 +175,6 @@ This command signs the certificate:
 
 Now you can chain your certificates up:
 
-    ~$ cat server.pem intermediate.pem myNewCA.pem > chain.pem
+    ~$ cat server.pem intermediate.pem CA.pem > chain.pem
 
 The server certificate has to be the first one after that the intermediate and the last one has to be the CA certificate.
