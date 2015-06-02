@@ -30,7 +30,7 @@ data    | BLOB | encrypted, then base64 encoded ctpwdgen parameters
 
 ## Encoding data
 
-The `data` field contains base64 encoded AES encrypted JSON data.
+The `data` field contains [Base64](http://en.wikipedia.org/wiki/Base64) encoded [AES](http://en.wikipedia.org/wiki/Advanced_Encryption_Standard) encrypted [inflated](http://www.zlib.net/zlib_how.html) [JSON](http://json.org/) data.
 
 The encoding process at a glance:
 
