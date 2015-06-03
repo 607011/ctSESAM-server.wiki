@@ -114,7 +114,7 @@ For encryption, the client **must** use AES in CBC mode (cipher block chaining) 
 
 The resulting cipher **must** then be base64 encoded. The reason for this lies in the network communication protocol for which all data has to be url encoded (see below). If the data already has been base64 encoded the data to be transferred is smaller than if binary data has to be url encoded.
 
-The AES key **must** be generated from the master password via PBKDF2 with "pepper" being the salt, SHA512 the [HMAC](http://en.wikipedia.org/wiki/Hash-based_message_authentication_code), and 4096 the number of desired iterations. The first 256 bits of the resulting 512 bit long key are assigned to the AES key.
+The AES key **must** be generated from the master password via PBKDF2 with "pepper" being the salt, SHA512 the [HMAC](http://en.wikipedia.org/wiki/Hash-based_message_authentication_code), and 4096 the number of desired iterations. The first 32 bytes (256 bits) of the resulting 64 bytes (512 bits) long key are assigned to the AES key.
 
 ## Communication Protocols
 
