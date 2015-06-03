@@ -95,7 +95,7 @@ The field `iterations` contains the number of iterations used for [PBKDF2](http:
 
 The field `length` contains the required length of the generated password.
 
-The field `salt` contains the salt use for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
+The field `salt` contains the salt used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
 
 The fields `cDate` and `mDate` contain dates in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601) (e.g. "2015-05-28T14:07:12"), whereby `cDate` resembles the date and time when the data set was created, and `mDate` when it was last modified.
 
