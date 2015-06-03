@@ -59,7 +59,11 @@ Converting the raw data to the JSON object literal **must** lead to the followin
   'iterations': <integer>,
   'length': <integer>,
   'salt': <salt>,
-  'forceValidation': <boolean>
+  'forceLowerCase': <boolean>
+  'forceUpperCase': <boolean>
+  'forceDigits': <boolean>
+  'forceExtra': <boolean>
+  'forceRegexValidation': <boolean>
   'validatorRegEx': <string>,
   'cDate': <string>,
   'mDate': <string>,
@@ -69,15 +73,23 @@ Converting the raw data to the JSON object literal **must** lead to the followin
 
 The field `domain` contains the domain the rest of the data refers to.
 
-If `useLowerCase` is `true`, lower case characters ("abcdefghijklmnopqrstuvwxyz") are added to the pool of characters available for password generation.
+If `useLowerCase` is `true`, lower-case characters ("abcdefghijklmnopqrstuvwxyz") are added to the pool of characters available for password generation.
 
-If `useUpperCase` is `true`, all upper case characters ("ABCDEFGHIJKLMNOPQRSTUVWXYZ") are added to the pool of characters available for password generation. If `avoidAmbiguous` is `true` upper case characters except "I" are added.
+If `useUpperCase` is `true`, all upper-case characters ("ABCDEFGHIJKLMNOPQRSTUVWXYZ") are added to the pool of characters available for password generation. If `avoidAmbiguous` is `true` upper case characters except "I" are added.
 
 If `useDigits` is `true`, all digits ("0123456789") are added to the pool of characters available for password generation.
 
 If `useDigits` is `true`, a couple of special characters ("#!\"§$%&/()[]{}=-_+*<>;:.") are added to the pool of characters available for password generation.
 
-If `forceValidation` is `true` the resulting password **must** match the regular expression given in `validatorRegEx`.
+If `forceUpperCase` is `true` the generated password **must** contain at least one lower-case character.
+
+If `forceUpperCase` is `true` the generated password **must** contain at least one upper-case character.
+
+If `forceDigits` is `true` the generated password **must** contain at least one digit.
+
+If `forceExtra` is `true` the generated password **must** contain at least one special character.
+
+If `forceRegexValidation` is `true` the resulting password **must** match the regular expression given in `validatorRegEx` and the settings in `forceLowerCase`,`forceUpperCase`,  `forceDigits` and `forceExtra` are ignored.
 
 The field `iterations` contains the number of iterations used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
 
