@@ -69,7 +69,6 @@ Converting the raw data to the JSON object literal **must** lead to the followin
   'validatorRegEx': <string>,
   'cDate': <string>,
   'mDate': <string>,
-  'deleted' <boolean>,
   'notes': <string>
 }
 ```
@@ -105,8 +104,6 @@ The field `length` contains the required length of the generated password.
 The field `salt` contains the salt used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
 
 The fields `cDate` and `mDate` contain dates in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601) (e.g. "2015-05-28T14:07:12"), whereby `cDate` resembles the date and time when the data set was created, and `mDate` when it was last modified.
-
-If `deleted` is `true`, the client **should** consider this entry as deleted. It's up to client how to interpret this flag. The client **may** reset this flag.
 
 The field `notes` can contain arbitrary text.
 
