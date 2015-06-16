@@ -50,6 +50,7 @@ Converting the raw data to the JSON object literal **must** lead to the followin
 {
   'domain': <string>,
   'username': <string>,
+  'notes': <string>,
   'legacyPassword': <string>,
   'useLowerCase': <boolean>,
   'useUpperCase': <boolean>,
@@ -76,6 +77,8 @@ Converting the raw data to the JSON object literal **must** lead to the followin
 The field `domain` contains the domain the rest of the data refers to.
 
 The field `username` contains the user's name used for the domain.
+
+The field `notes` can contain any text.
 
 If the domain does not allow to set or change a once given password, you may use the field `legacyPassword` to store the given password.
 
