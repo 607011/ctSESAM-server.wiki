@@ -50,7 +50,6 @@ Converting the raw data to the JSON object literal **must** lead to the followin
 {
   'domain': <string>,
   'username': <string>,
-  'notes': <string>,
   'legacyPassword': <string>,
   'useLowerCase': <boolean>,
   'useUpperCase': <boolean>,
