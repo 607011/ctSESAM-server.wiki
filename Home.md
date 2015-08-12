@@ -44,7 +44,7 @@ Decoding works vice versa.
 
 ### Data Specs
 
-Converting the raw data to the JSON object literal **must** lead to the following structure whereby `<string>`, `boolean` and so on describe the types of the actual values:
+Converting the raw data to the JSON object literal **must** lead to the following structure whereby `<string>`, `<boolean>` and so on describe the types of the actual values:
 
 ```
 {
