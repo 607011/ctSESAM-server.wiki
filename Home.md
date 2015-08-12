@@ -51,25 +51,18 @@ Converting the raw data to the JSON object literal **must** lead to the followin
   'domain': <string>,
   'username': <string>,
   'legacyPassword': <string>,
-  'useLowerCase': <boolean>,
-  'useUpperCase': <boolean>,
-  'useDigits': <boolean>,
-  'useExtra': <boolean>,
-  'useCustom': <boolean>,
-  'avoidAmbiguous': <boolean>,
-  'customCharacterSet': <string>,
+  'notes': <string>,
   'iterations': <integer>,
-  'length': <integer>,
   'salt': <salt>,
-  'forceLowerCase': <boolean>
-  'forceUpperCase': <boolean>
-  'forceDigits': <boolean>
-  'forceExtra': <boolean>
-  'forceRegexValidation': <boolean>
-  'validatorRegEx': <string>,
+  'length': <integer>,
   'cDate': <string>,
   'mDate': <string>,
-  'notes': <string>
+  'usedCharacters': <string>,
+  'forceLowerCase': <boolean>,
+  'forceUpperCase': <boolean>,
+  'forceDigits': <boolean>,
+  'forceExtra': <boolean>,
+  'deleted': <boolean>
 }
 ```
 
@@ -77,17 +70,17 @@ The field `domain` contains the domain the rest of the data refers to.
 
 The field `username` contains the user's name used for the domain.
 
-The field `notes` can contain any text.
-
 If the domain does not allow to set or change a once given password, you may use the field `legacyPassword` to store the given password.
 
-If `useLowerCase` is `true`, lower-case characters ("abcdefghijklmnopqrstuvwxyz") are added to the pool of characters available for password generation.
+The field `notes` can contain arbitrary text.
 
-If `useUpperCase` is `true`, all upper-case characters ("ABCDEFGHIJKLMNOPQRSTUVWXYZ") are added to the pool of characters available for password generation. If `avoidAmbiguous` is `true` upper case characters except "I" are added.
+The field `iterations` contains the number of iterations used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
 
-If `useDigits` is `true`, all digits ("0123456789") are added to the pool of characters available for password generation.
+The field `salt` contains the salt used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
 
-If `useDigits` is `true`, a couple of special characters ("#!\"§$%&/()[]{}=-_+*<>;:.") are added to the pool of characters available for password generation.
+The field `length` contains the required length of the generated password.
+
+The fields `cDate` and `mDate` contain dates in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601) (e.g. "2015-05-28T14:07:12"), whereby `cDate` resembles the date and time when the data set was created, and `mDate` when it was last modified.
 
 If `forceUpperCase` is `true` the generated password **must** contain at least one lower-case character.
 
@@ -95,19 +88,9 @@ If `forceUpperCase` is `true` the generated password **must** contain at least o
 
 If `forceDigits` is `true` the generated password **must** contain at least one digit.
 
-If `forceExtra` is `true` the generated password **must** contain at least one special character.
+If `forceExtra` is `true` the generated password **must** contain at least one special character ("#!\"§$%&/()[]{}=-_+*<>;:.").
 
-If `forceRegexValidation` is `true` the resulting password **must** match the regular expression given in `validatorRegEx` and the settings in `forceLowerCase`,`forceUpperCase`,  `forceDigits` and `forceExtra` are ignored.
-
-The field `iterations` contains the number of iterations used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
-
-The field `length` contains the required length of the generated password.
-
-The field `salt` contains the salt used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
-
-The fields `cDate` and `mDate` contain dates in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601) (e.g. "2015-05-28T14:07:12"), whereby `cDate` resembles the date and time when the data set was created, and `mDate` when it was last modified.
-
-The field `notes` can contain arbitrary text.
+`deleted`
 
 ### Compression
 
