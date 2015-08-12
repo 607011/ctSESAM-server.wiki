@@ -70,7 +70,7 @@ The field `domain` contains the domain the rest of the data refers to.
 
 The field `username` contains the user's name used for the domain.
 
-If the domain does not allow to set or change a once given password, you may use the field `legacyPassword` to store the given password.
+You may use the field `legacyPassword` to store a password if the domain does not allow to set or change a once given password.
 
 The field `notes` can contain arbitrary text.
 
@@ -88,7 +88,7 @@ If `forceUpperCase` is `true` the generated password **must** contain at least o
 
 If `forceDigits` is `true` the generated password **must** contain at least one digit.
 
-If `forceExtra` is `true` the generated password **must** contain at least one special character ("#!\"§$%&/()[]{}=-_+*<>;:.").
+If `forceExtra` is `true` the generated password **must** contain at least one special character (`#!\"§$%&/()[]{}=-_+*<>;:.`).
 
 `deleted`
 
