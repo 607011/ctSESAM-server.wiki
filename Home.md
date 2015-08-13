@@ -68,7 +68,7 @@ The field `username` contains the user's name used for the domain.
 
 You may use the field `legacyPassword` to store a password if the domain does not allow to set or change a once given password.
 
-The field `notes` can contain arbitrary text.
+The field `notes` **can** contain arbitrary text.
 
 The field `iterations` contains the number of iterations used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
 
@@ -78,7 +78,7 @@ The field `length` contains the required length of the generated password.
 
 The fields `cDate` and `mDate` contain dates in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601) (e.g. "2015-05-28T14:07:12"), whereby `cDate` resembles the date and time when the data set was created, and `mDate` when it was last modified.
 
-The `deleted` fields signals the client that it can delete its local instance of the domain's data. If `deleted` is `true` all other fields except `domain` can be empty or missing.
+If `deleted` is `true` the client knows that it can delete its local instance of the domain's data and all other fields except `domain` **can** be empty or missing.
 
 ### Compression
 
