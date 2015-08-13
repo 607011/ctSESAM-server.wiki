@@ -57,7 +57,8 @@ Converting the raw data to the JSON object literal **must** lead to the followin
   'length': <integer>,
   'cDate': <string>,
   'mDate': <string>,
-  'usedCharacters': <string>
+  'usedCharacters': <string>,
+  'deleted': <boolean>
 }
 ```
 
@@ -76,6 +77,8 @@ The field `salt` contains the salt used for [PBKDF2](http://en.wikipedia.org/wik
 The field `length` contains the required length of the generated password.
 
 The fields `cDate` and `mDate` contain dates in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601) (e.g. "2015-05-28T14:07:12"), whereby `cDate` resembles the date and time when the data set was created, and `mDate` when it was last modified.
+
+The `deleted` fields signals the client that it can delete its local instance of the domain's data. If `deleted` is `true` all other fields except `domain` can be empty or missing.
 
 ### Compression
 
