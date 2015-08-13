@@ -76,7 +76,7 @@ The field `notes` can contain arbitrary text.
 
 The field `iterations` contains the number of iterations used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2).
 
-The field `salt` contains the salt used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2). The salt usually is an ASCII string, but can be any byte sequence.
+The field `salt` contains the salt used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2). The salt **must** be a Base64 encoded byte sequence.
 
 The field `length` contains the required length of the generated password.
 
