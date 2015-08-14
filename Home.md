@@ -1,8 +1,8 @@
-# ctpwdgen-server
+# ctSESAM-server
 
-**Sync server for ctpwdgen**
+**Sync server for c't SESAM**
 
-_ctpwdgen-server_ is a data store for [ctpwdgen](https://github.com/ola-ct/ctpwdgen). It's supposed to be installed on a web server and used by only you or a small community (your family, close friends).
+ctSESAM-server_ is a data store for [c't SESAM](https://github.com/ola-ct/ctpwdgen). It's supposed to be installed on a web server and used by only you or a small community (your family, close friends).
 
 The web server **must** support PHP 5.x (or newer) with SQLite module activated.
 
@@ -34,8 +34,23 @@ The `data` field layout is as follows
 
 Position      | Size in bytes | Meaning
 ------------- | ------------- | ------------------------------------------
-0             |             1 | format flag for future use (must be 0x00)
+0             |             1 | format flag
+
+
+If format flag is `0x00`:
+
+Position      | Size in bytes | Meaning
+------------- | ------------- | ------------------------------------------
 1 ...         |             n | encrypted c't SESAM settings
+
+
+If format flag is `0x01`:
+
+Position      | Size in bytes | Meaning
+------------- | ------------- | ------------------------------------------
+1 ...         |            32 | encrypted master key
+33 ...        |             n | encrypted c't SESAM settings
+
 
 The c't SESAM settings are [Base64](http://en.wikipedia.org/wiki/Base64) encoded, [AES](http://en.wikipedia.org/wiki/Advanced_Encryption_Standard) encrypted, [inflated](http://www.zlib.net/zlib_how.html) [JSON](http://json.org/) data.
 
