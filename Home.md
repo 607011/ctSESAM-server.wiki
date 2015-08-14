@@ -26,11 +26,18 @@ The SQLite 3 database contains a single table with the following layout:
 Field   | Type | Description
 ------- | ---- | -----------
 userid  | TEXT | associated user name (primary key)
-data    | BLOB | encrypted, then base64 encoded ctpwdgen parameters
+data    | BLOB | ctSESAM data
 
 ## Encoding data
 
-The `data` field contains [Base64](http://en.wikipedia.org/wiki/Base64) encoded [AES](http://en.wikipedia.org/wiki/Advanced_Encryption_Standard) encrypted [inflated](http://www.zlib.net/zlib_how.html) [JSON](http://json.org/) data.
+The `data` field layout is as follows
+
+Position      | Size in bytes | Meaning
+------------- | ------------- | ------------------------------------------
+0             |             1 | format flag for future use (must be 0x00)
+1 ...         |             n | encrypted c't SESAM settings
+
+The c't SESAM settings are [Base64](http://en.wikipedia.org/wiki/Base64) encoded, [AES](http://en.wikipedia.org/wiki/Advanced_Encryption_Standard) encrypted, [inflated](http://www.zlib.net/zlib_how.html) [JSON](http://json.org/) data.
 
 The encoding process at a glance:
 
@@ -91,7 +98,7 @@ The compressed data **must** be prepended by a four byte long header. The header
 
 For encryption, the client **must** use AES in CBC mode (cipher block chaining) with a 256 bit key and the byte sequence `0xb5, 0x4f, 0xcf, 0xb0, 0x88, 0x09, 0x55, 0xe5, 0xbf, 0x79, 0xaf, 0x37, 0x71, 0x1c, 0x28, 0xb6` as the initialization vector (IV).
 
-The resulting cipher **must** then be base64 encoded. The reason for this lies in the network communication protocol for which all data has to be url encoded (see below). If the data already has been base64 encoded the data to be transferred is smaller than if binary data has to be url encoded.
+The resulting cipher **must** then be Base64 encoded. The reason for this lies in the network communication protocol for which all data has to be url encoded (see below). If the data already has been Base64 encoded the data to be transferred is smaller than if binary data has to be url encoded.
 
 The AES key **must** be generated from the master password via PBKDF2 with "pepper" being the salt, SHA512 the [HMAC](http://en.wikipedia.org/wiki/Hash-based_message_authentication_code), and 4096 the number of desired iterations. The first 32 bytes (256 bits) of the resulting 64 bytes (512 bits) long key are assigned to the AES key.
 
