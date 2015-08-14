@@ -37,20 +37,11 @@ Position      | Size in bytes | Meaning
 0             |             1 | format flag
 
 
-If format flag is `0x00`:
+#### Format flag == `0x00`
 
 Position      | Size in bytes | Meaning
 ------------- | ------------- | ------------------------------------------
 1 ...         |             n | encrypted c't SESAM settings
-
-
-If format flag is `0x01`:
-
-Position      | Size in bytes | Meaning
-------------- | ------------- | ------------------------------------------
-1 ...         |            32 | encrypted master key
-33 ...        |             n | encrypted c't SESAM settings
-
 
 The c't SESAM settings are [Base64](http://en.wikipedia.org/wiki/Base64) encoded, [AES](http://en.wikipedia.org/wiki/Advanced_Encryption_Standard) encrypted, [inflated](http://www.zlib.net/zlib_how.html) [JSON](http://json.org/) data.
 
@@ -62,6 +53,16 @@ raw data -------> JSON data --------> compressed data ----------> encrypted data
 ```
 
 Decoding works vice versa.
+
+
+#### Format flag == `0x01`
+
+Position      | Size in bytes | Meaning
+------------- | ------------- | ------------------------------------------
+1 ...         |            32 | encrypted master key
+33 ...        |             n | encrypted c't SESAM settings
+
+The master key is a 32 byte random sequence, encrypted with the master password.
 
 
 ### Data Specs
