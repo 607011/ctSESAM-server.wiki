@@ -1,8 +1,8 @@
-# ctSESAM-server
+# c't SESAM Server
 
 **Sync server for c't SESAM**
 
-ctSESAM-server_ is a data store for [c't SESAM](https://github.com/ola-ct/ctpwdgen). It's supposed to be installed on a web server and used by only you or a small community (your family, close friends).
+_c't SESAM Server_ is a data store for [c't SESAM](https://github.com/ola-ct/ctpwdgen). It's supposed to be installed on a web server and used by only you or a small community (your family, close friends).
 
 The web server **must** support PHP 5.x (or newer) with SQLite module activated.
 
