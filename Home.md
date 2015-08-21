@@ -26,16 +26,18 @@ The SQLite 3 database contains a single table with the following layout:
 Field   | Type | Description
 ------- | ---- | -----------
 userid  | TEXT | associated user name (primary key)
+salt    | TEXT | salt used for encryption of ctSESAM data
 data    | BLOB | ctSESAM data
 
 ## Encoding data
+
+The `salt` field is Base64 encoded representation of an arbitrary salt (random byte sequence). The salt *should* comprise at least 16 bytes.
 
 The `data` field layout is as follows
 
 Position      | Size in bytes | Meaning
 ------------- | ------------- | ------------------------------------------
 0             |             1 | format flag
-
 
 #### Format flag == `0x00`
 
@@ -153,6 +155,7 @@ The reply contains an array of all domain data belonging to the user. The data i
     { <data set 3> },
     ...
   ],
+  'salt': <Base64 encoded salt as string>
   'status': 'ok',
   'error': ''
 }
@@ -169,5 +172,6 @@ The POST data **must** contain the following x-www-form-urlencoded field:
 Field  | Contents
 ------ | --------------------------------------------
 data   | the data to be stored in the field `data`.
+salt   | the salt needed to decrypt `data`
 
 If the server finds an entry for the given user, it updates the stored data with the contents of `data`. If not, a new entry is created.
