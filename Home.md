@@ -26,12 +26,9 @@ The SQLite 3 database contains a single table with the following layout:
 Field   | Type | Description
 ------- | ---- | -----------
 userid  | TEXT | associated user name (primary key)
-salt    | TEXT | salt used for encryption of ctSESAM data
 data    | BLOB | ctSESAM data
 
 ## Encoding data
-
-The `salt` field is Base64 encoded representation of an arbitrary salt (random byte sequence). The salt *should* comprise at least 16 bytes.
 
 The `data` field layout is as follows
 
@@ -43,7 +40,8 @@ Position      | Size in bytes | Meaning
 
 Position      | Size in bytes | Meaning
 ------------- | ------------- | ------------------------------------------
-1 ...         |             n | encrypted c't SESAM settings
+1             |            32 | salt 
+33            |             n | encrypted c't SESAM settings
 
 The c't SESAM settings are [Base64](http://en.wikipedia.org/wiki/Base64) encoded, [AES](http://en.wikipedia.org/wiki/Advanced_Encryption_Standard) encrypted, [inflated](http://www.zlib.net/zlib_how.html) [JSON](http://json.org/) data.
 
@@ -61,8 +59,9 @@ Decoding works vice versa.
 
 Position      | Size in bytes | Meaning
 ------------- | ------------- | ------------------------------------------
-1 ...         |            32 | encrypted master key
-33 ...        |             n | encrypted c't SESAM settings
+1             |            32 | salt 
+33 ...        |            32 | encrypted master key
+65 ...        |             n | encrypted c't SESAM settings
 
 The master key is a 32 byte random sequence, encrypted with the master password.
 
