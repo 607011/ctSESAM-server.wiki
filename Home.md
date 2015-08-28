@@ -57,13 +57,13 @@ Decoding works vice versa.
 
 #### Format flag == `0x01`
 
-Position      | Size in bytes | Meaning
-------------- | ------------- | ------------------------------------------
-1             |            32 | salt 
-33 ...        |            32 | encrypted master key
-65 ...        |             n | encrypted c't SESAM settings
-
-The master key is a 32 byte random sequence, encrypted with the master password.
+Size in bytes | Meaning
+------------- | -----------------------------------------------------
+           32 | salt 
+            1 | number of 128 bit blocks for EEK
+            1 | 0 = no padding used for EEK, 1 = PKCS#7 padding used
+          16n | encrypted encryption key (EEK), n=value of byte 33
+            ? | encrypted c't SESAM settings
 
 
 ### Data Specs
