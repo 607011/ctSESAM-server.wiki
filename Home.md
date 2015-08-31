@@ -171,6 +171,5 @@ The POST data **must** contain the following x-www-form-urlencoded field:
 Field  | Contents
 ------ | --------------------------------------------
 data   | the data to be stored in the field `data`.
-salt   | the salt needed to decrypt `data`
 
 If the server finds an entry for the given user, it updates the stored data with the contents of `data`. If not, a new entry is created.
