@@ -83,7 +83,8 @@ Converting the raw data to the JSON object literal **must** lead to the followin
   'cDate': <string>,
   'mDate': <string>,
   'usedCharacters': <string>,
-  'deleted': <boolean>
+  'deleted': <boolean>,
+  'reserved': <string>
 }
 ```
 
