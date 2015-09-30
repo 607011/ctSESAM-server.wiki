@@ -32,38 +32,15 @@ data    | BLOB | ctSESAM data
 
 The `data` field layout is as follows
 
-Position      | Size in bytes | Meaning
-------------- | ------------- | ------------------------------------------
-0             |             1 | format flag
-
-#### Format flag == `0x00`
-
-Position      | Size in bytes | Meaning
-------------- | ------------- | ------------------------------------------
-1             |            32 | salt 
-33            |             n | encrypted c't SESAM settings
-
-The c't SESAM settings are [Base64](http://en.wikipedia.org/wiki/Base64) encoded, [AES](http://en.wikipedia.org/wiki/Advanced_Encryption_Standard) encrypted, [inflated](http://www.zlib.net/zlib_how.html) [JSON](http://json.org/) data.
-
-The encoding process at a glance:
-
-```
-         to json            compress                  encryption                 base64 
-raw data -------> JSON data --------> compressed data ----------> encrypted data ------> base64 encoded data
-```
-
-Decoding works vice versa.
-
-
-#### Format flag == `0x01`
-
 Size in bytes | Meaning
-------------- | -----------------------------------------------------
+------------- | ------------------------------------------
+            1 | format flag (must be 0x01)
            32 | salt 
-            1 | number of 128 bit blocks for EEK
-            1 | 0 = no padding used for EEK, 1 = PKCS#7 padding used
-          16n | encrypted encryption key (EEK), n=value of byte 33
-            ? | encrypted c't SESAM settings
+          112 | encrypted encryption key (EEK)
+            n | compressed and encrypted c't SESAM settings
+
+
+The EEK is the concatenation of a randomly generated salt (32 byte, 256 bit), a secret AES initialization vector (16 byte, 128 bit) and the secret key generation key (64 byte, 512 bit).
 
 
 ### Data Specs
@@ -84,7 +61,8 @@ Converting the raw data to the JSON object literal **must** lead to the followin
   'mDate': <string>,
   'usedCharacters': <string>,
   'deleted': <boolean>,
-  'reserved': <string>
+  'extras': <string>,
+  'passwordTemplate': <string>
 }
 ```
 
@@ -105,6 +83,8 @@ The field `length` contains the required length of the generated password.
 The fields `cDate` and `mDate` contain dates in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601) (e.g. "2015-05-28T14:07:12"), whereby `cDate` resembles the date and time when the data set was created, and `mDate` when it was last modified.
 
 If `deleted` is `true` the client knows that it can delete its local instance of the domain's data and all other fields except `domain` **can** be empty or missing.
+
+(The field `passwordTemplate` **can** contain a template for the password. It will be used not before c't SESAM v 3.0. If this field is set the values of `length` and `usedCharacters` will be ignored.)
 
 ### Compression
 
