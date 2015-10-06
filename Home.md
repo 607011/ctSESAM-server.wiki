@@ -105,8 +105,8 @@ The server responds with JSON encoded data like:
 ```
 {
   'result': <string>,
-  'status': <status>,
-  'error': <error message>
+  'status': <string>,
+  'error': <string>
 }
 ```
 
