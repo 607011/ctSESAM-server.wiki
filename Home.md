@@ -28,21 +28,6 @@ Field   | Type | Description
 userid  | TEXT | associated user name (primary key)
 data    | BLOB | ctSESAM data
 
-## Encoding data
-
-The `data` field layout is as follows
-
-Size in bytes | Meaning
-------------- | ------------------------------------------
-            1 | format flag (must be 0x01)
-           32 | salt 
-          112 | encrypted encryption key (EEK)
-            n | compressed and encrypted c't SESAM settings
-
-
-The EEK is the concatenation of a randomly generated salt (32 byte, 256 bit), a secret AES initialization vector (16 byte, 128 bit) and the secret key generation key (64 byte, 512 bit).
-
-
 ### Data Specs
 
 Converting the raw data to the JSON object literal **must** lead to the following structure whereby `<string>`, `<boolean>` and so on describe the types of the actual values:
