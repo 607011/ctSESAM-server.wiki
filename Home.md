@@ -105,20 +105,11 @@ The AES key **must** be generated from the master password via PBKDF2 with "pepp
 
 ### In General
 
-All data sent from the client to server **must** be sent via HTTP(S)-POST with MIME type "application/x-www-form-urlencoded". The request **must** contain a HTTP basic authorization header like `Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==` in which the last string portion resembles the base64 encoded concatenation of _username_:_password_.
+All data sent from the client to server **must** be sent via HTTP(S)-POST with MIME type "application/x-www-form-urlencoded". The request **must** contain a HTTP basic authorization header like `Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==` in which the last string portion represents the base64 encoded concatenation of _username_:_password_.
 
-The server extracts _username_ from the header and uses it to reference the table field `userid`, e.g. for selecting only entries of a certain user. _password_ is ignored and **can** be empty unless the header is actually used for HTTP basic authorization.
+The server extracts _username_ from the header and uses it to reference the table field `userid` which is used to select the entry of that user. _password_ is ignored and **can** be empty unless the header is actually used for HTTP Basic authorization.
 
-The server responds with JSON encoded data. 
-
-The data set for a single database contains fields with exactly the same names as in the database, e.g.:
-
-```
-{
-  'userid': 'ola',
-  'data': 'LGxVWtGUi7Cp/QlvACjbd9KBDcxft+ofxo...'
-}
-```
+The server responds with JSON encoded data.
 
 ### Read All Domain Data
 
@@ -126,32 +117,22 @@ A client **must** access ajax/read.php to read all user's data.
 
 The POST data **shall** be empty.
 
-The reply contains an array of all domain data belonging to the user. The data is held by the field `result` (see above):
-
 ```
 {
- 'result': [
-    { <data set 1> },
-    { <data set 2> },
-    { <data set 3> },
-    ...
-  ],
-  'salt': <Base64 encoded salt as string>
-  'status': 'ok',
-  'error': ''
+  'result': 'LGxVWtGUi7Cp/QlvACjbd9KBDcxft+ofxo...',
+  'status': <status>,
+  'error': <error message>
 }
 ```
 
-The `status` field contains "ok" if no errors occured. Otherwise it contains "error" and the field `error` contains a message describing the error.
+The field `result` contains the encrypted base64 encoded domain settings of _username_, extended by the field `status`, and, if applicable, `error`.
+
+`status` contains the string `"ok"` if no errors occurred. Otherwise is contains `"error"` and the field `error` is set to a descriptive error message. In the latter case `result` may be empty.
 
 ### Create/Update Domain Data
 
 A client **must** access ajax/write.php to create a new data set for a user or updates an existing one.
 
-The POST data **must** contain the following x-www-form-urlencoded field:
-
-Field  | Contents
------- | --------------------------------------------
-data   | the data to be stored in the field `data`.
+The POST data **must** be x-www-form-urlencoded and contain the single field `data` with the encrypted domain settings of the user given in the HTTP Basic Authentication string.
 
 If the server finds an entry for the given user, it updates the stored data with the contents of `data`. If not, a new entry is created.
