@@ -86,21 +86,6 @@ If `deleted` is `true` the client knows that it can delete its local instance of
 
 The field `passwordTemplate` **can** contain a template for the password. It will be used not before c't SESAM v 2.1. If it's set, it **must** be formatted as follows: `<complexity>;<templatestring>`, whereby `<complexity>` represents a number between 0 and 6 (inclusively) and `<templatestring>` the template string, i.e. any character sequence consisting of the characters `'a'`, `'A'`, `'n'`, `'o'` and `'x'`. The character `'a'` represents a lowercase character, `'A'` an uppercase character, `'n'` a digit, `'o'` any character contained in the field `extra`, and `'x'` any character contained in the field `usedCharacters`. If `passwordTemplate` is set the value of `length` will be ignored, because the length of `<templatestring>` implicates this value.
 
-### Compression
-
-The data **must** be compressed using the [DEFLATE](http://en.wikipedia.org/wiki/DEFLATE) algorithm used by [zlib](http://en.wikipedia.org/wiki/Zlib).
-
-The compressed data **must** be prepended by a four byte long header. The header contains the expected length (in bytes) of the uncompressed data, expressed as an unsigned, big-endian, 32-bit integer.
-
-
-### Encryption
-
-For encryption, the client **must** use AES in CBC mode (cipher block chaining) with a 256 bit key and the byte sequence `0xb5, 0x4f, 0xcf, 0xb0, 0x88, 0x09, 0x55, 0xe5, 0xbf, 0x79, 0xaf, 0x37, 0x71, 0x1c, 0x28, 0xb6` as the initialization vector (IV).
-
-The resulting cipher **must** then be Base64 encoded. The reason for this lies in the network communication protocol for which all data has to be url encoded (see below). If the data already has been Base64 encoded the data to be transferred is smaller than if binary data has to be url encoded.
-
-The AES key **must** be generated from the master password via PBKDF2 with "pepper" being the salt, SHA512 the [HMAC](http://en.wikipedia.org/wiki/Hash-based_message_authentication_code), and 4096 the number of desired iterations. The first 32 bytes (256 bits) of the resulting 64 bytes (512 bits) long key are assigned to the AES key.
-
 ## Communication Protocols
 
 ### In General
@@ -109,17 +94,17 @@ All data sent from the client to server **must** be sent via HTTP(S)-POST with M
 
 The server extracts _username_ from the header and uses it to reference the table field `userid` which is used to select the entry of that user. _password_ is ignored and **can** be empty unless the header is actually used for HTTP Basic authorization.
 
-The server responds with JSON encoded data.
-
 ### Read All Domain Data
 
 A client **must** access ajax/read.php to read all user's data.
 
 The POST data **shall** be empty.
 
+The server responds with JSON encoded data like:
+
 ```
 {
-  'result': 'LGxVWtGUi7Cp/QlvACjbd9KBDcxft+ofxo...',
+  'result': <string>,
   'status': <status>,
   'error': <error message>
 }
@@ -129,6 +114,7 @@ The field `result` contains the encrypted base64 encoded domain settings of _use
 
 `status` contains the string `"ok"` if no errors occurred. Otherwise is contains `"error"` and the field `error` is set to a descriptive error message. In the latter case `result` may be empty.
 
+
 ### Create/Update Domain Data
 
 A client **must** access ajax/write.php to create a new data set for a user or updates an existing one.
@@ -136,3 +122,14 @@ A client **must** access ajax/write.php to create a new data set for a user or u
 The POST data **must** be x-www-form-urlencoded and contain the single field `data` with the encrypted domain settings of the user given in the HTTP Basic Authentication string.
 
 If the server finds an entry for the given user, it updates the stored data with the contents of `data`. If not, a new entry is created.
+
+The server responds with JSON encoded data like:
+
+```
+{
+  'rowsaffected': <int>,
+  'status': <string>,
+  'error': <string>,
+  'result': <string>
+}
+```
