@@ -1,6 +1,6 @@
-# Generating a certificate chain with a new CA #
+# Generating a certificate chain with a new CA
 
-We will generate self-signed keys because you do not have to pay for them. You can use keys signed by a CA which are generated similarly. Of course the certificate signing process will be different but your CA will give you instructions on how to do that.
+Self-signed keys are nice because you don't have to pay for them. You can use keys signed by a CA which are generated similarly. Of course, the certificate signing process will be different but your CA will give you instructions on how to do that.
 
 First generate a key for the CA in ASCII format:
 
@@ -15,7 +15,7 @@ First generate a key for the CA in ASCII format:
 
 This command asks for a password for the key. Use a secure password for this one. You only need this key to sign the intermediate certificate so the password can be quite long.
 
-Next we can create a certificate for the CA:
+Next you can create a certificate for the CA:
 
     ~$ openssl req -x509 -new -nodes -extensions v3_ca -key CA.key -days 2492 -out CA.pem -sha512
 
@@ -35,7 +35,7 @@ Next we can create a certificate for the CA:
     Common Name (e.g. server FQDN or YOUR name) []:My Own CA
     Email Address []:jme@ct.de
 
-After that we can create a key for the indtermediate certificate. This is basically the same command with a different Filename.
+After that you can create a key for the intermediate certificate. This is basically the same command with a different filename:
 
     ~$ openssl genrsa -aes256 -out intermediate.key 2048
 
@@ -46,7 +46,7 @@ After that we can create a key for the indtermediate certificate. This is basica
     Enter pass phrase for intermediate.key:
     Verifying - Enter pass phrase for intermediate.key:
 
-Now the Signature for the intermediate certificate can be requested:
+Now the signature for the intermediate certificate can be requested:
 
     ~$ openssl req -sha256 -new -key intermediate.key -out intermediate.csr
 
@@ -71,7 +71,7 @@ Now the Signature for the intermediate certificate can be requested:
     A challenge password []:
     An optional company name []:
 
-You might have to create some directory structure for the certificate generation. On Ubuntu the default subdirectory for settings is `demoCA`. You may halso have to initialize some variables:
+You might have to create some directory structure for the certificate generation. On Ubuntu the default subdirectory for settings is `demoCA`. You may also have to initialize some variables:
 
     ~$ mkdir demoCA
     ~$ mkdir demoCA/newcerts
@@ -128,7 +128,7 @@ The next step is to create the server's certificate. As always a key needs to be
     Enter pass phrase for server.key:
     Verifying - Enter pass phrase for server.key:
 
-As always the key is encrypted with the `-aes256` option. We will remove this encryption and the password in a later step so it doesn't matter which password you use. We used `123456` which is a very insecure password but fast to type.
+The key is encrypted with the `-aes256` option. We will remove this encryption and the password in a later step so it doesn't matter which password you use, e.g "1234".
 
 After that create a certificate signing request:
 
@@ -155,9 +155,9 @@ After that create a certificate signing request:
     A challenge password []:
     An optional company name []:
 
-In the first line you will be asked for the insecure password you just entered. After that some information is asked which will get displayed alongside the certificate. The only thing that really matters is the `Common Name`. Enter your virtual host exactly like you specified in the webserver configuration. If the common name differs from the domain in the url all clients will reject to use the certificate.
+In the first line you will be asked for the insecure password you just entered. After that, some information is asked which will get displayed along with the certificate. The only thing that really matters is the `Common Name`. Enter your virtual host exactly like you specified in the webserver configuration. If the common name differs from the domain in the URL all clients will reject to use the certificate.
 
-As an optional next step we remove the password. You can keep the password which might offer some extra security in some special scenarios. Be aware that if you keep the password you will have to enter it each time the webserver starts or restarts.
+In an optional next step you can remove the password. You can keep the password which might offer some extra security in some special scenarios. Be aware that if you keep the password you will have to enter it each time the webserver starts or restarts:
 
     ~$ mv server.key server.key.orig
     ~$ openssl rsa -in server.key.orig -out server.key
@@ -167,13 +167,11 @@ As an optional next step we remove the password. You can keep the password which
 
 This is the last time you have to enter the insecure password.
 
-The next step is to self sign the certificate. If you pay a CA they do this step for you using their key.
-
-This command signs the certificate:
+The next step is to self-sign the certificate. If you pay for a CA signed certificate they do this step for you using their key. The following command signs the certificate:
 
     ~$ openssl ca -days 3650 -in server.csr -keyfile intermediate.key -out server.pem -cert intermediate.pem
 
-Now you can chain your certificates up:
+Now you can chain your certificates together:
 
     ~$ cat server.pem intermediate.pem CA.pem > chain.pem
 
