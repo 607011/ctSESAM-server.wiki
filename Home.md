@@ -41,12 +41,13 @@ Converting the raw data to the JSON object literal **must** lead to the followin
   'notes': <string>,
   'iterations': <integer>,
   'salt': <salt>,
-  'length': <integer>,
   'cDate': <string>,
   'mDate': <string>,
   'usedCharacters': <string>,
   'deleted': <boolean>,
   'extras': <string>,
+  'files': <map of strings>,
+  'tags': <string>,
   'passwordTemplate': <string>
 }
 ```
@@ -63,13 +64,15 @@ The field `iterations` contains the number of iterations used for [PBKDF2](http:
 
 The field `salt` contains the salt used for [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2). The salt **must** be a Base64 encoded byte sequence.
 
-The field `length` contains the required length of the generated password.
-
 The fields `cDate` and `mDate` contain dates in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601) (e.g. "2015-05-28T14:07:12"), whereby `cDate` resembles the date and time when the data set was created, and `mDate` when it was last modified.
 
 If `deleted` is `true` the client knows that it can delete its local instance of the domain's data and all other fields except `domain` **can** be empty or missing. 
 
 The field `passwordTemplate` **can** contain a template for the password. It will be used not before c't SESAM v 2.1. If it's set, it **must** be formatted as follows: `<complexity>;<templatestring>`, whereby `<complexity>` represents a number between 0 and 6 (inclusively) and `<templatestring>` the template string, i.e. any character sequence consisting of the characters `'a'`, `'A'`, `'n'`, `'o'` and `'x'`. The character `'a'` represents a lowercase character, `'A'` an uppercase character, `'n'` a digit, `'o'` any character contained in the field `extra`, and `'x'` any character contained in the field `usedCharacters`. If `passwordTemplate` is set the value of `length` will be ignored, because the length of `<templatestring>` implicates this value.
+
+The field `tags` **can** contain a list of comma-separated tags. This field is optional and currently not used by c't SESAM.
+
+The field `files` **can** contain map of base64-encoded byte arrays, whereas the key denotes the file name and the value contains the base64-encoded contents of the file.
 
 ## Communication Protocols
 
