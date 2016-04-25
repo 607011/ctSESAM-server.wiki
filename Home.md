@@ -14,8 +14,9 @@ Your personal instance of _ctSESAM-server_ is easy to set up:
  * Copy the project files into a directory accessible by your webserver. The following assumes that all files are contained in the directory D:/Developer/xampp/htdocs/ctSESAM-server and that this directory can be accessed by a client via the URL https://localhost/ctSESAM-server. Reminder: You **should** prefer to use HTTPS rather than unencrypted HTTP because _ctSESAM-server_ recognizes its users via [HTTP basic access authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) by which credentials are transferred in an unsafe way. HTTPS requires the setup of [certificate chain](https://github.com/ola-ct/ctSESAM-server/wiki/Creating%20CA%20Signed%20Certificates%20For%20Your%20Webserver).
  * For HTTP basic access authentication you **should** protect the just created directory by placing an .htaccess file there (Apache users!) or doing something else adequate for your preferred web server.
  * Check your configuration by calling the URL in your favorite web browser: You should see the message "This page is intentionally left blank.".
- * _ctSESAM-server_ uses an SQLite 3 database to store data. The path to the database is configured in the project file ajax/config.php. Set the variable `$DB_PATH` accordingly. By default it's D:/Developer/xampp. The configured directory **must** be writable by your web server.
- * Call https://localhost/ctSESAM-server/ajax/install.php to create the database.
+ * The _ctSESAM-server_ configuration is read from the file config.php. Copy config-default.php to config.php to set it up.
+ * _ctSESAM-server_ uses an SQLite 3 database to store data. Set `$config['db_path]'` to the path of the SQLite database file and `$config['db_name']` to its name. The configured directory **must** be writable by your web server. By default path and name point to '/var/www/sqlite/ctSESAM-server.sqlite. 
+ * Call https://localhost/ctSESAM-server/install.php to create the database.
 
 _ctSESAM-server_ is now ready for action.
 
